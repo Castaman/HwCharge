@@ -72,7 +72,7 @@ namespace HwCharge
                     Console.Error.WriteLine("Error: Invalid upper threshold '" + args[1] + "'.");
                     return 2;
                 }
-                lower = upper - 5;
+                lower = Math.Max(WmiBatteryClient.MinLower, upper - 5);
             }
             else if (args.Length == 3)
             {
@@ -113,7 +113,7 @@ namespace HwCharge
             Console.WriteLine();
             Console.WriteLine("Usage (run as Administrator):");
             Console.WriteLine("  HwChargeCli.exe get                  Read current mode and thresholds");
-            Console.WriteLine("  HwChargeCli.exe set <upper>          Set <upper-5>% .. <upper>% (45..100)");
+            Console.WriteLine("  HwChargeCli.exe set <upper>          Set <upper-5>% .. <upper>% (upper 44..100; lower clamped to >= 40)");
             Console.WriteLine("  HwChargeCli.exe set <lower> <upper>  Set custom range (40 <= lower < upper <= 100)");
             Console.WriteLine("  HwChargeCli.exe full                 Set 95% .. 100%");
         }

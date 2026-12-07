@@ -65,7 +65,7 @@ namespace HwCharge
                 int upper;
                 if (args.Length == 2 && int.TryParse(args[1], out upper))
                 {
-                    lower = upper - 5;
+                    lower = Math.Max(WmiBatteryClient.MinLower, upper - 5);
                 }
                 else if (args.Length == 3 && int.TryParse(args[1], out lower) && int.TryParse(args[2], out upper))
                 {
